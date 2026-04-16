@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sarvaya Technologies — Navigate your Digital Next</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F5F0;
+    --offwhite: #FAFAF8;
+    --warm-white: #FFFFFF;
+    --ink: #0D1117;
+    --ink-light: #1E2530;
+    --muted: #6B7280;
+    --accent-cyan: #0EA5E9;
+    --accent-blue: #1D4ED8;
+    --accent-mid: #0369A1;
+    --accent-silver: #94A3B8;
+    --border: rgba(14,165,233,0.15);
+    --card-bg: rgba(255,255,255,0.85);
+    --card-border: rgba(14,165,233,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 72px;
+    background: rgba(247,245,240,0.88);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(14,165,233,0.1);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; color: var(--ink);
+  }
+
+  .nav-logo-mark {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, #0EA5E9 0%, #1D4ED8 100%);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 16px;
+    color: white;
+    letter-spacing: -0.5px;
+    box-shadow: 0 4px 16px rgba(14,165,233,0.3);
+  }
+
+  .nav-wordmark {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 18px;
+    color: var(--ink);
+    letter-spacing: -0.3px;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 14px; font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .nav-links a:hover { color: var(--accent-cyan); }
+
+  .nav-cta {
+    background: var(--ink) !important;
+    color: white !important;
+    padding: 9px 22px;
+    border-radius: 8px;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+    transition: background 0.2s, transform 0.1s !important;
+  }
+  .nav-cta:hover { background: var(--accent-blue) !important; transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 72px 5vw 0;
+    overflow: hidden;
+  }
+
+  #hero-canvas {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+  }
+
+  .hero-grid-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 1;
+    background-image:
+      linear-gradient(rgba(14,165,233,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(14,165,233,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    width: 100%; max-width: 1280px; margin: 0 auto;
+    padding: 80px 0 80px;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(14,165,233,0.08);
+    border: 1px solid rgba(14,165,233,0.2);
+    padding: 6px 14px; border-radius: 100px;
+    font-size: 12px; font-weight: 500;
+    color: var(--accent-mid);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .hero-badge-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent-cyan);
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero-headline {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(42px, 5.5vw, 76px);
+    line-height: 1.0;
+    letter-spacing: -2px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .hero-headline .grad {
+    background: linear-gradient(135deg, #0EA5E9 0%, #1D4ED8 60%, #7C3AED 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 17px; font-weight: 300;
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 24px 0 36px;
+    max-width: 500px;
+  }
+
+  .hero-sub strong {
+    color: var(--ink); font-weight: 500;
+  }
+
+  .hero-sub .em {
+    color: var(--accent-mid);
+    font-style: italic;
+  }
+
+  .hero-actions {
+    display: flex; gap: 14px; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, #0EA5E9, #1D4ED8);
+    color: white;
+    padding: 14px 28px; border-radius: 10px;
+    font-weight: 500; font-size: 15px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(14,165,233,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(14,165,233,0.45); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: var(--ink);
+    padding: 14px 28px; border-radius: 10px;
+    font-weight: 500; font-size: 15px;
+    text-decoration: none;
+    border: 1.5px solid rgba(14,165,233,0.25);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent-cyan); background: rgba(14,165,233,0.05); }
+
+  /* ─── HERO RIGHT: ORBIT VISUAL ─── */
+  .hero-visual {
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+
+  .orbit-container {
+    position: relative;
+    width: 420px; height: 420px;
+  }
+
+  .orbit-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(14,165,233,0.2);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: rotate-ring linear infinite;
+  }
+
+  .orbit-ring-1 { width: 100%; height: 100%; animation-duration: 28s; border-color: rgba(14,165,233,0.18); }
+  .orbit-ring-2 { width: 70%; height: 70%; animation-duration: 20s; animation-direction: reverse; border-color: rgba(29,78,216,0.2); }
+  .orbit-ring-3 { width: 40%; height: 40%; animation-duration: 13s; border-color: rgba(14,165,233,0.3); }
+
+  @keyframes rotate-ring {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  .orbit-node {
+    position: absolute;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--offwhite);
+    border: 2px solid rgba(14,165,233,0.25);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 4px 16px rgba(14,165,233,0.12);
+    top: 50%; left: 50%;
+    animation: counter-rotate linear infinite;
+  }
+
+  .orbit-ring-1 .orbit-node { animation-duration: 28s; }
+  .orbit-ring-2 .orbit-node { animation-duration: 20s; animation-direction: reverse; }
+  .orbit-ring-3 .orbit-node { animation-duration: 13s; }
+
+  @keyframes counter-rotate {
+    from { transform: translate(-50%, -50%) rotate(0deg) translateX(180px) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg) translateX(180px) rotate(-360deg); }
+  }
+
+  .node-r2-a {
+    animation: counter-rotate-r2a 20s linear infinite;
+  }
+  .node-r2-b {
+    animation: counter-rotate-r2b 20s linear infinite;
+  }
+  .node-r3 {
+    animation: counter-rotate-r3 13s linear infinite;
+  }
+
+  @keyframes counter-rotate-r2a {
+    from { transform: translate(-50%, -50%) rotate(0deg) translateX(147px) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(-360deg) translateX(147px) rotate(360deg); }
+  }
+  @keyframes counter-rotate-r2b {
+    from { transform: translate(-50%, -50%) rotate(180deg) translateX(147px) rotate(-180deg); }
+    to { transform: translate(-50%, -50%) rotate(-180deg) translateX(147px) rotate(180deg); }
+  }
+  @keyframes counter-rotate-r3 {
+    from { transform: translate(-50%, -50%) rotate(0deg) translateX(84px) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg) translateX(84px) rotate(-360deg); }
+  }
+  @keyframes counter-rotate-ring1a {
+    from { transform: translate(-50%, -50%) rotate(0deg) translateX(210px) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg) translateX(210px) rotate(-360deg); }
+  }
+  @keyframes counter-rotate-ring1b {
+    from { transform: translate(-50%, -50%) rotate(90deg) translateX(210px) rotate(-90deg); }
+    to { transform: translate(-50%, -50%) rotate(450deg) translateX(210px) rotate(-450deg); }
+  }
+  @keyframes counter-rotate-ring1c {
+    from { transform: translate(-50%, -50%) rotate(210deg) translateX(210px) rotate(-210deg); }
+    to { transform: translate(-50%, -50%) rotate(570deg) translateX(210px) rotate(-570deg); }
+  }
+
+  .node-r1a { animation: counter-rotate-ring1a 28s linear infinite; }
+  .node-r1b { animation: counter-rotate-ring1b 28s linear infinite; }
+  .node-r1c { animation: counter-rotate-ring1c 28s linear infinite; }
+
+  .sv-core {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0EA5E9, #1D4ED8);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 32px;
+    color: white;
+    letter-spacing: -1px;
+    box-shadow: 0 8px 40px rgba(14,165,233,0.5), 0 0 0 12px rgba(14,165,233,0.08), 0 0 0 24px rgba(14,165,233,0.04);
+    z-index: 10;
+    animation: core-pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes core-pulse {
+    0%, 100% { box-shadow: 0 8px 40px rgba(14,165,233,0.5), 0 0 0 12px rgba(14,165,233,0.08), 0 0 0 24px rgba(14,165,233,0.04); }
+    50% { box-shadow: 0 8px 50px rgba(14,165,233,0.65), 0 0 0 16px rgba(14,165,233,0.12), 0 0 0 32px rgba(14,165,233,0.06); }
+  }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar {
+    background: var(--offwhite);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 5vw;
+  }
+
+  .stats-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 0 24px;
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 36px;
+    color: var(--ink);
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+
+  .stat-num span {
+    background: linear-gradient(135deg, #0EA5E9, #1D4ED8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-label {
+    font-size: 13px; color: var(--muted);
+    margin-top: 6px; font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 100px 5vw; }
+
+  .section-inner {
+    max-width: 1280px; margin: 0 auto;
+  }
+
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent-cyan);
+    margin-bottom: 16px;
+  }
+  .section-tag::before {
+    content: ''; width: 18px; height: 1px;
+    background: var(--accent-cyan);
+  }
+
+  .section-headline {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 3.5vw, 48px);
+    letter-spacing: -1.5px;
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 16px; color: var(--muted);
+    max-width: 560px; line-height: 1.7;
+    margin-bottom: 56px;
+  }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--cream); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: rgba(14,165,233,0.08);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(14,165,233,0.1);
+  }
+
+  .service-card {
+    background: var(--offwhite);
+    padding: 40px 36px;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .service-card:hover { background: var(--warm-white); }
+
+  .service-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, rgba(14,165,233,0.12), rgba(29,78,216,0.1));
+    border: 1px solid rgba(14,165,233,0.2);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin-bottom: 24px;
+  }
+
+  .service-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 18px;
+    color: var(--ink); margin-bottom: 12px;
+    letter-spacing: -0.3px;
+  }
+
+  .service-desc {
+    font-size: 14px; color: var(--muted);
+    line-height: 1.75;
+  }
+
+  .service-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: 20px;
+  }
+
+  .tag {
+    font-size: 11px; font-weight: 500;
+    color: var(--accent-mid);
+    background: rgba(14,165,233,0.07);
+    border: 1px solid rgba(14,165,233,0.15);
+    padding: 4px 10px; border-radius: 100px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ─── HOW WE WORK ─── */
+  #process { background: var(--offwhite); }
+
+  .process-timeline {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+
+  .process-timeline::before {
+    content: '';
+    position: absolute;
+    top: 32px; left: 5%; right: 5%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(14,165,233,0.3), rgba(29,78,216,0.3), transparent);
+  }
+
+  .process-step {
+    padding: 0 24px;
+    text-align: center;
+    padding-top: 0;
+  }
+
+  .step-num {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--offwhite);
+    border: 2px solid rgba(14,165,233,0.2);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    font-family: 'Space Mono', monospace;
+    font-size: 18px; font-weight: 700;
+    color: var(--accent-cyan);
+    position: relative; z-index: 1;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .process-step:hover .step-num {
+    background: linear-gradient(135deg, #0EA5E9, #1D4ED8);
+    color: white;
+    border-color: transparent;
+  }
+
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 16px;
+    color: var(--ink); margin-bottom: 10px;
+  }
+
+  .step-desc {
+    font-size: 13.5px; color: var(--muted); line-height: 1.7;
+  }
+
+  /* ─── WHY SARVAYA ─── */
+  #why { background: var(--cream); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .why-left .section-headline { margin-bottom: 24px; }
+
+  .why-points {
+    display: flex; flex-direction: column; gap: 20px;
+    margin-top: 36px;
+  }
+
+  .why-point {
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+
+  .why-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(14,165,233,0.1), rgba(29,78,216,0.08));
+    border: 1px solid rgba(14,165,233,0.18);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .why-point-content h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 15px;
+    color: var(--ink); margin-bottom: 4px;
+  }
+
+  .why-point-content p {
+    font-size: 14px; color: var(--muted); line-height: 1.65;
+  }
+
+  .why-right {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+
+  .metric-card {
+    background: var(--warm-white);
+    border: 1px solid rgba(14,165,233,0.12);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  .metric-card:nth-child(1) { grid-column: span 2; }
+
+  .metric-big {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 42px;
+    letter-spacing: -1.5px;
+    background: linear-gradient(135deg, #0EA5E9, #1D4ED8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .metric-label {
+    font-size: 13px; color: var(--muted); line-height: 1.5;
+  }
+
+  /* ─── INDUSTRIES ─── */
+  #industries { background: var(--offwhite); }
+
+  .industries-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .industry-card {
+    background: var(--warm-white);
+    border: 1px solid rgba(14,165,233,0.1);
+    border-radius: 16px;
+    padding: 32px 28px;
+    display: flex; align-items: flex-start; gap: 18px;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
+  }
+
+  .industry-card:hover {
+    border-color: rgba(14,165,233,0.3);
+    box-shadow: 0 8px 32px rgba(14,165,233,0.08);
+    transform: translateY(-2px);
+  }
+
+  .ind-icon {
+    font-size: 28px; flex-shrink: 0;
+    width: 52px; height: 52px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(14,165,233,0.06);
+    border-radius: 12px;
+  }
+
+  .ind-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 16px;
+    color: var(--ink); margin-bottom: 6px;
+  }
+
+  .ind-desc {
+    font-size: 13.5px; color: var(--muted); line-height: 1.65;
+  }
+
+  /* ─── TECH STACK ─── */
+  #tech { background: var(--cream); }
+
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+
+  .tech-item {
+    background: var(--warm-white);
+    border: 1px solid rgba(14,165,233,0.1);
+    border-radius: 12px;
+    padding: 18px 16px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .tech-item:hover { border-color: rgba(14,165,233,0.3); }
+
+  .tech-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px; color: var(--ink);
+    letter-spacing: -0.3px;
+  }
+
+  .tech-cat {
+    font-size: 11px; color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ─── CTA ─── */
+  #cta {
+    background: var(--ink);
+    padding: 100px 5vw;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cta-canvas {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    opacity: 0.4;
+  }
+
+  .cta-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    position: relative; z-index: 2;
+  }
+
+  .cta-headline {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(32px, 4vw, 54px);
+    letter-spacing: -2px;
+    color: white;
+    line-height: 1.05;
+    margin-bottom: 20px;
+  }
+
+  .cta-headline .grad {
+    background: linear-gradient(135deg, #38BDF8, #818CF8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .cta-sub {
+    font-size: 16px; color: rgba(255,255,255,0.55);
+    line-height: 1.7; margin-bottom: 36px;
+  }
+
+  .cta-form {
+    display: flex; flex-direction: column; gap: 14px;
+  }
+
+  .cta-form input, .cta-form textarea {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; color: white;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+  .cta-form input::placeholder, .cta-form textarea::placeholder {
+    color: rgba(255,255,255,0.3);
+  }
+  .cta-form input:focus, .cta-form textarea:focus {
+    border-color: rgba(14,165,233,0.5);
+  }
+
+  .cta-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+  .cta-submit {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: linear-gradient(135deg, #0EA5E9, #1D4ED8);
+    color: white;
+    padding: 14px 28px; border-radius: 10px;
+    font-weight: 500; font-size: 15px;
+    border: none; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(14,165,233,0.35);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .cta-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(14,165,233,0.5); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #080C12;
+    padding: 56px 5vw 32px;
+  }
+
+  .footer-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 56px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .footer-brand p {
+    font-size: 14px; color: rgba(255,255,255,0.4);
+    line-height: 1.7; margin-top: 16px;
+    max-width: 280px;
+  }
+
+  .footer-col h5 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul li a {
+    font-size: 14px; color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--accent-cyan); }
+
+  .footer-bottom {
+    max-width: 1280px; margin: 0 auto;
+    padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .footer-bottom p {
+    font-size: 13px; color: rgba(255,255,255,0.25);
+  }
+
+  /* ─── FADE IN ─── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── SCROLL INDICATOR ─── */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    z-index: 3;
+    animation: scroll-bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes scroll-bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(14,165,233,0.6), transparent);
+  }
+
+  .scroll-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--accent-cyan);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">SV</div>
+    <span class="nav-wordmark">Sarvaya</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#industries">Industries</a></li>
+    <li><a href="#cta" class="nav-cta">Get In Touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-grid-overlay"></div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        AI-Driven Enterprise Technology
+      </div>
+
+      <h1 class="hero-headline">
+        Navigate your<br>
+        <span class="grad">Digital Next</span>
+      </h1>
+
+      <p class="hero-sub">
+        Where the <strong>precision of engineering</strong> meets the <span class="em">fluidity of intelligence</span> — Sarvaya builds the scalable AI ecosystems that power tomorrow's enterprises.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#cta" class="btn-primary">Start Your Journey →</a>
+        <a href="#services" class="btn-outline">Explore Services</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="orbit-container">
+        <!-- Rings -->
+        <div class="orbit-ring orbit-ring-1"></div>
+        <div class="orbit-ring orbit-ring-2"></div>
+        <div class="orbit-ring orbit-ring-3"></div>
+
+        <!-- Ring 1 nodes -->
+        <div class="orbit-node node-r1a">🤖</div>
+        <div class="orbit-node node-r1b">⚡</div>
+        <div class="orbit-node node-r1c">🔗</div>
+
+        <!-- Ring 2 nodes -->
+        <div class="orbit-node node-r2-a" style="width:38px;height:38px;">🧠</div>
+        <div class="orbit-node node-r2-b" style="width:38px;height:38px;">📊</div>
+
+        <!-- Ring 3 node -->
+        <div class="orbit-node node-r3" style="width:32px;height:32px;font-size:14px;">⚙️</div>
+
+        <!-- Core -->
+        <div class="sv-core">SV</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-dot"></div>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-num"><span>150+</span></div>
+      <div class="stat-label">Enterprise Clients Worldwide</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span>98%</span></div>
+      <div class="stat-label">Client Retention Rate</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span>12+</span></div>
+      <div class="stat-label">Years of Engineering Excellence</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span>3×</span></div>
+      <div class="stat-label">Faster Time-to-Market Average</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-tag">What We Build</div>
+    <h2 class="section-headline">Full-Spectrum AI Engineering</h2>
+    <p class="section-sub">From infrastructure to interface — every layer engineered for scale, speed, and intelligence.</p>
+
+    <div class="services-grid fade-up">
+      <div class="service-card">
+        <div class="service-icon">🧠</div>
+        <div class="service-title">AI & Machine Learning</div>
+        <div class="service-desc">Custom LLM integrations, predictive models, and intelligent automation pipelines built to production-grade reliability.</div>
+        <div class="service-tags">
+          <span class="tag">LLM Integration</span>
+          <span class="tag">MLOps</span>
+          <span class="tag">NLP</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">☁️</div>
+        <div class="service-title">Cloud Architecture</div>
+        <div class="service-desc">Multi-cloud infrastructure design with auto-scaling, fault tolerance, and zero-downtime deployment strategies.</div>
+        <div class="service-tags">
+          <span class="tag">AWS / GCP / Azure</span>
+          <span class="tag">Kubernetes</span>
+          <span class="tag">IaC</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🔗</div>
+        <div class="service-title">Platform Engineering</div>
+        <div class="service-desc">Microservices ecosystems, API-first architectures, and internal developer platforms that accelerate product velocity.</div>
+        <div class="service-tags">
+          <span class="tag">Microservices</span>
+          <span class="tag">Event Mesh</span>
+          <span class="tag">API Gateway</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <div class="service-title">Data Intelligence</div>
+        <div class="service-desc">Real-time analytics platforms, data lakehouse architectures, and BI dashboards wired directly to decision-making.</div>
+        <div class="service-tags">
+          <span class="tag">Data Lakehouse</span>
+          <span class="tag">Real-Time ETL</span>
+          <span class="tag">BI</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🛡️</div>
+        <div class="service-title">Security & Compliance</div>
+        <div class="service-desc">Zero-trust architecture, SOC 2 readiness, and AI-powered threat detection to protect enterprise assets at every layer.</div>
+        <div class="service-tags">
+          <span class="tag">Zero Trust</span>
+          <span class="tag">SOC 2</span>
+          <span class="tag">AI SecOps</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <div class="service-title">Product Development</div>
+        <div class="service-desc">End-to-end digital product engineering — from prototype to scale — with embedded AI-first thinking at every sprint.</div>
+        <div class="service-tags">
+          <span class="tag">Full-Stack</span>
+          <span class="tag">AI-Native</span>
+          <span class="tag">Agile</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-inner">
+    <div class="section-tag">How We Work</div>
+    <h2 class="section-headline">From Signal to Scale</h2>
+    <p class="section-sub">A disciplined, four-phase methodology that transforms your vision into living, breathing technology infrastructure.</p>
+
+    <div class="process-timeline fade-up">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-title">Discovery & Mapping</div>
+        <div class="step-desc">Deep-dive into your systems, goals, and gaps. We identify leverage points where AI creates the most impact.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-title">Architecture Design</div>
+        <div class="step-desc">Blueprint your scalable AI ecosystem — from data flows to compute layers — before a single line of code is written.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-title">Agile Engineering</div>
+        <div class="step-desc">Iterative delivery in two-week sprints. Every release is production-ready, monitored, and continuously optimized.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-title">Scale & Evolve</div>
+        <div class="step-desc">Post-launch, we embed with your team — managing performance, adding intelligence, and scaling to whatever comes next.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY SARVAYA -->
+<section id="why">
+  <div class="section-inner">
+    <div class="why-grid fade-up">
+      <div class="why-left">
+        <div class="section-tag">Why Sarvaya</div>
+        <h2 class="section-headline">Precision. Intelligence. Velocity.</h2>
+        <p class="section-sub" style="margin-bottom:0;">We don't just build software — we engineer the infrastructure of competitive advantage.</p>
+
+        <div class="why-points">
+          <div class="why-point">
+            <div class="why-icon">🎯</div>
+            <div class="why-point-content">
+              <h4>AI-First by Design</h4>
+              <p>Every architecture decision considers how AI capabilities can be embedded, scaled, and governed from day one — not bolted on later.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-icon">🏗️</div>
+            <div class="why-point-content">
+              <h4>Enterprise-Grade Engineering</h4>
+              <p>Our systems are built for the demands of large-scale operations: high availability, fault tolerance, and compliance by default.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-icon">🔭</div>
+            <div class="why-point-content">
+              <h4>Long-Term Partnership Model</h4>
+              <p>We embed with your organization — not as vendors, but as co-architects of your digital future. Your growth is our mandate.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="why-right">
+        <div class="metric-card">
+          <div class="metric-big">$2.4B+</div>
+          <div class="metric-label">Value unlocked for clients through AI-driven transformation initiatives across industries</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-big">40%</div>
+          <div class="metric-label">Average operational cost reduction post-deployment</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-big">99.97%</div>
+          <div class="metric-label">System uptime SLA delivered</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries">
+  <div class="section-inner">
+    <div class="section-tag">Sectors We Serve</div>
+    <h2 class="section-headline">Engineered for Every Domain</h2>
+    <p class="section-sub">Deep domain expertise means our AI solutions aren't generic — they're purpose-built for the complexity of your industry.</p>
+
+    <div class="industries-grid fade-up">
+      <div class="industry-card">
+        <div class="ind-icon">🏦</div>
+        <div>
+          <div class="ind-name">Financial Services</div>
+          <div class="ind-desc">Risk intelligence, algorithmic compliance, and real-time fraud detection at transaction-level speed.</div>
+        </div>
+      </div>
+      <div class="industry-card">
+        <div class="ind-icon">🏥</div>
+        <div>
+          <div class="ind-name">Healthcare & Life Sciences</div>
+          <div class="ind-desc">Clinical AI, patient journey optimization, and HIPAA-compliant data platforms for modern care delivery.</div>
+        </div>
+      </div>
+      <div class="industry-card">
+        <div class="ind-icon">🏭</div>
+        <div>
+          <div class="ind-name">Manufacturing & Industry</div>
+          <div class="ind-desc">Predictive maintenance, digital twins, and supply chain intelligence that eliminates unplanned downtime.</div>
+        </div>
+      </div>
+      <div class="industry-card">
+        <div class="ind-icon">🛒</div>
+        <div>
+          <div class="ind-name">Retail & Commerce</div>
+          <div class="ind-desc">Personalization engines, demand forecasting, and unified commerce platforms built for modern consumers.</div>
+        </div>
+      </div>
+      <div class="industry-card">
+        <div class="ind-icon">🎓</div>
+        <div>
+          <div class="ind-name">Education & EdTech</div>
+          <div class="ind-desc">Adaptive learning systems, AI tutors, and institutional analytics platforms that scale educational impact.</div>
+        </div>
+      </div>
+      <div class="industry-card">
+        <div class="ind-icon">🚀</div>
+        <div>
+          <div class="ind-name">Technology & SaaS</div>
+          <div class="ind-desc">AI feature development, platform scaling, and engineering acceleration for high-growth technology companies.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section id="tech">
+  <div class="section-inner">
+    <div class="section-tag">Technology</div>
+    <h2 class="section-headline">Battle-Tested Stack</h2>
+    <p class="section-sub">We work with the best tools in the ecosystem — and know when to build custom where off-the-shelf falls short.</p>
+
+    <div class="tech-grid fade-up">
+      <div class="tech-item"><div class="tech-name">PyTorch</div><div class="tech-cat">Deep Learning</div></div>
+      <div class="tech-item"><div class="tech-name">LangChain</div><div class="tech-cat">LLM Framework</div></div>
+      <div class="tech-item"><div class="tech-name">Kubernetes</div><div class="tech-cat">Orchestration</div></div>
+      <div class="tech-item"><div class="tech-name">Terraform</div><div class="tech-cat">Infrastructure</div></div>
+      <div class="tech-item"><div class="tech-name">Apache Kafka</div><div class="tech-cat">Event Streaming</div></div>
+      <div class="tech-item"><div class="tech-name">Snowflake</div><div class="tech-cat">Data Warehouse</div></div>
+      <div class="tech-item"><div class="tech-name">dbt</div><div class="tech-cat">Data Transform</div></div>
+      <div class="tech-item"><div class="tech-name">FastAPI</div><div class="tech-cat">API Layer</div></div>
+      <div class="tech-item"><div class="tech-name">React / Next</div><div class="tech-cat">Frontend</div></div>
+      <div class="tech-item"><div class="tech-name">OpenAI / Claude</div><div class="tech-cat">Foundation AI</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta" style="padding:0;">
+  <div id="cta" style="background:var(--ink);padding:100px 5vw;position:relative;overflow:hidden;">
+    <canvas id="cta-canvas"></canvas>
+    <div class="cta-inner">
+      <div>
+        <div class="section-tag" style="color:#38BDF8;">
+          <style>.section-tag.white::before{background:#38BDF8;}</style>
+          Let's Build
+        </div>
+        <h2 class="cta-headline">
+          Ready to engineer your<br><span class="grad">Digital Next?</span>
+        </h2>
+        <p class="cta-sub">Our architects are ready to map your transformation. A focused 30-minute conversation could change the trajectory of your enterprise.</p>
+        <div style="display:flex;gap:32px;">
+          <div>
+            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:22px;color:white;">Hyderabad</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.4);margin-top:4px;">India HQ</div>
+          </div>
+          <div>
+            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:22px;color:white;">Singapore</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.4);margin-top:4px;">APAC Office</div>
+          </div>
+          <div>
+            <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:22px;color:white;">Dubai</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.4);margin-top:4px;">MENA Office</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-form">
+        <div class="cta-form-row">
+          <input type="text" placeholder="Your Name">
+          <input type="text" placeholder="Company">
+        </div>
+        <input type="email" placeholder="Work Email">
+        <input type="text" placeholder="What are you building?">
+        <textarea rows="3" placeholder="Tell us about your challenge or vision..."></textarea>
+        <button class="cta-submit">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="text-decoration:none;">
+        <div class="nav-logo-mark">SV</div>
+        <span class="nav-wordmark" style="color:white;">Sarvaya Technologies</span>
+      </a>
+      <p>Navigate your Digital Next — where precision engineering meets the fluidity of intelligence.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#">AI & Machine Learning</a></li>
+        <li><a href="#">Cloud Architecture</a></li>
+        <li><a href="#">Platform Engineering</a></li>
+        <li><a href="#">Data Intelligence</a></li>
+        <li><a href="#">Security</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Leadership</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Case Studies</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="#">hello@sarvaya.tech</a></li>
+        <li><a href="#">Hyderabad, India</a></li>
+        <li><a href="#">Singapore</a></li>
+        <li><a href="#">Dubai, UAE</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Sarvaya Technologies Pvt. Ltd. All rights reserved.</p>
+    <p>Privacy Policy · Terms of Service</p>
+  </div>
+</footer>
+
+<script>
+// ─── HERO CANVAS: IMPRESSIVE 3D PARTICLE NETWORK ───
+(function() {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, particles, mouse = { x: -1000, y: -1000 };
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+
+  class Particle {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = Math.random() * W;
+      this.y = Math.random() * H;
+      this.z = Math.random() * 1.5 + 0.3;
+      this.vx = (Math.random() - 0.5) * 0.35 * this.z;
+      this.vy = (Math.random() - 0.5) * 0.35 * this.z;
+      this.r = Math.random() * 2.2 + 0.8;
+      this.baseAlpha = Math.random() * 0.5 + 0.25;
+      this.alpha = this.baseAlpha;
+      this.pulse = Math.random() * Math.PI * 2;
+      this.pulseSpeed = Math.random() * 0.015 + 0.008;
+      // Color variation: cyan to blue-purple spectrum
+      const hues = [195, 210, 220, 230, 250];
+      this.hue = hues[Math.floor(Math.random() * hues.length)];
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      this.pulse += this.pulseSpeed;
+      this.alpha = this.baseAlpha + Math.sin(this.pulse) * 0.15;
+      if (this.x < 0 || this.x > W) this.vx *= -1;
+      if (this.y < 0 || this.y > H) this.vy *= -1;
+      // Mouse repel
+      const dx = this.x - mouse.x;
+      const dy = this.y - mouse.y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 120) {
+        const force = (120 - dist) / 120;
+        this.x += (dx / dist) * force * 2;
+        this.y += (dy / dist) * force * 2;
+      }
+    }
+    draw() {
+      // Glow
+      const grd = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.r * 4);
+      grd.addColorStop(0, `hsla(${this.hue}, 90%, 65%, ${this.alpha * 0.8})`);
+      grd.addColorStop(0.4, `hsla(${this.hue}, 85%, 60%, ${this.alpha * 0.3})`);
+      grd.addColorStop(1, `hsla(${this.hue}, 80%, 55%, 0)`);
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r * 4, 0, Math.PI * 2);
+      ctx.fillStyle = grd;
+      ctx.fill();
+      // Core
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = `hsla(${this.hue}, 90%, 70%, ${this.alpha})`;
+      ctx.fill();
+    }
+  }
+
+  function init() {
+    resize();
+    particles = Array.from({ length: 110 }, () => new Particle());
+  }
+
+  let frame = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    ctx.clearRect(0, 0, W, H);
+    frame++;
+
+    // Background: very subtle gradient
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, 'rgba(247,245,240,0)');
+    bg.addColorStop(1, 'rgba(247,245,240,0)');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Connections
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const p1 = particles[i], p2 = particles[j];
+        const dx = p1.x - p2.x, dy = p1.y - p2.y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        const maxDist = 140;
+        if (dist < maxDist) {
+          const alpha = (1 - dist / maxDist) * 0.28;
+          // Gradient line
+          const grad = ctx.createLinearGradient(p1.x, p1.y, p2.x, p2.y);
+          grad.addColorStop(0, `hsla(${p1.hue}, 85%, 60%, ${alpha})`);
+          grad.addColorStop(1, `hsla(${p2.hue}, 85%, 60%, ${alpha})`);
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = (1 - dist / maxDist) * 1.2;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Floating circuit-like polylines (every 120 frames spawn)
+    particles.forEach(p => { p.update(); p.draw(); });
+
+    // Depth rings
+    if (frame % 180 === 0) {
+      const rx = Math.random() * W;
+      const ry = Math.random() * H;
+      spawnRipple(rx, ry);
+    }
+    drawRipples();
+  }
+
+  const ripples = [];
+  function spawnRipple(x, y) {
+    ripples.push({ x, y, r: 0, alpha: 0.25, hue: 210 });
+  }
+  function drawRipples() {
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.r += 1.2; rp.alpha -= 0.004;
+      if (rp.alpha <= 0) { ripples.splice(i, 1); continue; }
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      ctx.strokeStyle = `hsla(${rp.hue}, 80%, 60%, ${rp.alpha})`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+  }
+
+  window.addEventListener('resize', () => { resize(); });
+  document.getElementById('hero').addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+  });
+  document.getElementById('hero').addEventListener('mouseleave', () => {
+    mouse.x = -1000; mouse.y = -1000;
+  });
+
+  init();
+  animate();
+})();
+
+// ─── CTA CANVAS ───
+(function() {
+  const canvas = document.getElementById('cta-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+  resize();
+
+  const dots = Array.from({ length: 60 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: (Math.random() - 0.5) * 0.3,
+  }));
+
+  function animateCta() {
+    requestAnimationFrame(animateCta);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    dots.forEach(d => {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
+      if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
+    });
+    for (let i = 0; i < dots.length; i++) {
+      for (let j = i+1; j < dots.length; j++) {
+        const dx = dots[i].x - dots[j].x;
+        const dy = dots[i].y - dots[j].y;
+        const dist = Math.sqrt(dx*dx+dy*dy);
+        if (dist < 120) {
+          ctx.beginPath();
+          ctx.moveTo(dots[i].x, dots[i].y);
+          ctx.lineTo(dots[j].x, dots[j].y);
+          ctx.strokeStyle = `rgba(56,189,248,${(1 - dist/120) * 0.12})`;
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      }
+      ctx.beginPath();
+      ctx.arc(dots[i].x, dots[i].y, 1.5, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(56,189,248,0.3)';
+      ctx.fill();
+    }
+  }
+  animateCta();
+  window.addEventListener('resize', resize);
+})();
+
+// ─── SCROLL FADE-IN ───
+const fadeEls = document.querySelectorAll('.fade-up');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+fadeEls.forEach(el => observer.observe(el));
+
+// Stagger children
+document.querySelectorAll('.services-grid, .industries-grid, .tech-grid, .process-timeline').forEach(grid => {
+  Array.from(grid.children).forEach((child, i) => {
+    child.style.transitionDelay = `${i * 80}ms`;
+    child.classList.add('fade-up');
+    observer.observe(child);
+  });
+});
+</script>
+</body>
+</html>
